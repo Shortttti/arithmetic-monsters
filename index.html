@@ -412,14 +412,14 @@ addEventListener('hashchange',route);hud();route();
 <style>
 #fbd{width:min(460px,calc(100vw - 28px));max-height:92vh;overflow:auto;border:4px solid var(--ink);border-radius:20px;background:#fff;color:var(--ink);padding:20px;text-align:start}#fbd::backdrop{background:#17121fb0}
 #fbd label{display:block;font-weight:600;margin-top:10px}#fbd input,#fbd textarea{display:block;width:100%;font:400 16px/1.6 "Readex Pro",Tahoma,sans-serif;border:2px solid #8b8398;border-radius:10px;padding:9px 12px;margin-top:4px;background:#fff;color:inherit}#fbd textarea{min-height:110px;resize:vertical}
-#fbr{display:flex;gap:6px;justify-content:center;margin:12px 0}#fbr button{width:52px;height:52px;padding:0;font:400 28px/1 Lalezar,sans-serif;box-shadow:none}#fbr .on{background:#ffc61a}#fbo{min-height:1.7em;color:var(--bad);font-weight:600}
+#fbt{outline:0}#fbr{display:flex;gap:6px;justify-content:center;margin:12px 0}#fbr button{width:52px;height:52px;padding:0;font:400 28px/1 Lalezar,sans-serif;box-shadow:none}#fbr .on{background:#ffc61a}#fbo{min-height:1.7em;color:var(--bad);font-weight:600}
 </style>
 <dialog id="fbd" aria-labelledby="fbt"></dialog>
 <script>
 {
 const KEY='f300a287-5ccf-4a34-a367-7f327307ebb7',SITE='وحوش الـ Arithmetic',live=/\.github\.io$/.test(location.hostname),d=document.getElementById('fbd');
-const open=()=>{let rate=0;
- d.innerHTML=`<h2 id="fbt" tabindex="-1" autofocus>رأيك يهمني</h2><p>لقيت غلط أو عندك اقتراح؟ اكتبه ويوصلني على طول.</p><div id="fbr" role="group" aria-label="التقييم من 5">${[1,2,3,4,5].map(i=>`<button data-r="${i}" aria-pressed="false" aria-label="${i} من 5">${i}</button>`).join('')}</div><label>اسمك (اختياري)<input id="fbn" maxlength="60" autocomplete="off"></label><label>ملاحظتك<textarea id="fbm" maxlength="2000"></textarea></label><p id="fbo" role="status"></p><div class="acts"><button class="go" id="fbs">أرسل</button><button id="fbx">إلغاء</button></div>`;
+const open=auto=>{let rate=0;
+ d.innerHTML=`<h2 id="fbt" tabindex="-1" autofocus>${auto?'أهلًا فيك!':'رأيك يهمني'}</h2><p>${auto?'لو عندك ملاحظة أو اقتراح أو لقيت غلط، اكتبه هنا ويوصلني على طول. وتقدر ترجع لها أي وقت من زر «ملاحظة» فوق.':'لقيت غلط أو عندك اقتراح؟ اكتبه ويوصلني على طول.'}</p><div id="fbr" role="group" aria-label="التقييم من 5">${[1,2,3,4,5].map(i=>`<button data-r="${i}" aria-pressed="false" aria-label="${i} من 5">${i}</button>`).join('')}</div><label>اسمك (اختياري)<input id="fbn" maxlength="60" autocomplete="off"></label><label>ملاحظتك<textarea id="fbm" maxlength="2000"></textarea></label><p id="fbo" role="status"></p><div class="acts"><button class="go" id="fbs">أرسل</button><button id="fbx">${auto?'لا شكرًا':'إلغاء'}</button></div>`;
  const $=i=>d.querySelector('#'+i);$('fbx').onclick=()=>d.close();
  $('fbr').onclick=e=>{const t=e.target.closest('button');if(!t)return;rate=+t.dataset.r;d.querySelectorAll('#fbr button').forEach(x=>{x.classList.toggle('on',+x.dataset.r<=rate);x.setAttribute('aria-pressed',x===t)})};
  $('fbs').onclick=async()=>{const msg=$('fbm').value.trim();if(!msg&&!rate){$('fbo').textContent='اكتب ملاحظة أو اختر تقييم.';return}
@@ -429,7 +429,10 @@ const open=()=>{let rate=0;
    d.innerHTML='<h2 id="fbt">شكرًا!</h2><p>وصلتني ملاحظتك.</p><button class="go">تمام</button>';d.querySelector('button').onclick=()=>d.close()}
   catch(e){s.disabled=false;s.textContent='أرسل';$('fbo').textContent='ما انرسلت. تأكد من الإنترنت وجرب مرة ثانية.'}};
  d.showModal()};
-document.getElementById('fbb').onclick=open;
+document.getElementById('fbb').onclick=()=>open(false);
+/* تطلع مرة وحدة لكل زائر أول ما يفتح الصفحة الرئيسية */
+const first=()=>{if(d.open||!/^(#home)?$/.test(location.hash))return;try{if(localStorage.getItem('arith_fb'))return;localStorage.setItem('arith_fb','1')}catch(e){return}open(true)};
+setTimeout(first,500);addEventListener('hashchange',()=>setTimeout(first,500));
 if(live){const i=new Image(1,1);i.referrerPolicy='no-referrer';i.alt='';i.style.cssText='position:absolute;opacity:0;pointer-events:none';i.src='https://hits.sh/'+location.host+location.pathname.replace(/(index\.html)?$/,'').replace(/\/$/,'')+'.svg';document.body.append(i)}
 }
 </script>
