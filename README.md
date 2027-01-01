@@ -12,7 +12,7 @@
 | Floating-point multiplication (Normalize, Round, IEEE 754) | 4 |
 | Paging (address bits, page table size, translation, page fault) | 4 |
 
-بعد كل جولة يولّد الموقع 4 أسئلة جديدة. وفيه راوند سريع 60 ثانية على الـ Rounding، واختبار كامل بمؤقت وتصحيح على الخطوات.
+بعد كل جولة يولّد الموقع 4 أسئلة جديدة. وفيه تدريب سريع على الـ Rounding في 60 ثانية، واختبار كامل بمؤقت وتصحيح على الخطوات.
 
 الموقع: https://shortttti.github.io/arithmetic-monsters/
 
