@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>وحوش الـ Arithmetic</title>
-<meta name="description" content="تدريب تفاعلي على Computer Arithmetic: ضرب وقسمة و Floating Point مع Rounding والتحويل لـ IEEE 754، أربع أسئلة في كل تحدي واختبار بمؤقت.">
+<meta name="description" content="تدريب تفاعلي على Computer Arithmetic و Paging: ضرب وقسمة و Floating Point مع Rounding والتحويل لـ IEEE 754 وترجمة العناوين، أربع أسئلة في كل تحدي واختبار بمؤقت.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;600;700&family=Tinos:wght@400;700&display=swap">
 <style>
@@ -31,7 +31,7 @@ header button{background:none;color:#fff;border-color:#fff;box-shadow:none;min-h
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:8px 28px;align-items:center;padding-block:18px 10px}.hero p{max-width:44ch;font-size:18px}.hero svg{width:100%;height:auto;max-height:350px;display:block}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
-.wl{background:var(--ink);color:#fff;padding-block:28px 60px;margin-top:0}.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.map a:last-child{grid-column:1/-1}.wl{background:var(--ink);color:#fff;padding-block:28px 60px;margin-top:0}.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
 .map a{background:var(--w);color:var(--on);text-decoration:none;border-radius:20px;padding:12px 16px 14px;display:grid;grid-template-columns:108px minmax(0,1fr);gap:0 12px;align-items:center;transition:transform .15s}.map a:hover{transform:translateY(-5px) rotate(-.6deg)}.map a:hover svg{animation:hit .4s}
 .map svg{width:108px;height:108px}.map b{font:400 27px/1.1 Lalezar,Tahoma,sans-serif;display:block}.map span{display:block;font-size:15px;line-height:1.5}.map .en{direction:ltr;text-align:right;font-weight:600}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}.two a{background:#fff;color:var(--ink);border-radius:20px;padding:18px 20px;text-decoration:none}.two b{font:400 30px/1.1 Lalezar,Tahoma,sans-serif;display:block}.two .boss{background:#e3211c;color:#fff}
@@ -61,11 +61,12 @@ table.ex{border-collapse:collapse;width:100%;font-size:18px;line-height:1.3;marg
 .gr{display:inline-block;min-width:min-content;padding:4px 2px}.gr>div{display:flex;align-items:center}.gr .lb{flex:none;width:62px;font-size:15px;font-weight:700;position:sticky;left:0;background:#fff;z-index:1;align-self:stretch;display:flex;align-items:center}.gr .x{flex:none;width:21px;height:28px;display:grid;place-items:center;font-size:18px;border:0;padding:0;background:none;box-shadow:none;border-radius:0;min-height:0;font-family:inherit}.gr .dot{flex:none;width:7px;text-align:center;font-weight:700}
 .gr .an{border-top:3px solid var(--ink);padding-top:5px;margin-top:3px}.gr .an .x{height:38px;border:1.5px solid #8b8398;background:#fff;font-weight:700;color:var(--ink);cursor:pointer}.gr .an .at{background:#1d5cff;color:#fff;border-color:#1d5cff}.gr .an .wr{background:var(--bad);color:#fff}.gr .okk .x{background:#d9f7e4;border-color:var(--ok);cursor:default}.gr .rvv .x{background:#fff0c2}
 .K{background:var(--hi)!important}.R{background:var(--lo)!important;font-weight:700}.S{background:var(--ca)!important;font-weight:700}.F3{outline:3px solid #e3211c;outline-offset:-3px}.cell{outline:0}.cell:focus-visible .at{outline:3px solid var(--ink)}
-.pad{display:flex;gap:8px;margin:8px 0;position:sticky;left:0}.pad button{min-width:72px;font-size:22px;font-family:inherit}.tabs.qs{padding:0 0 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:520px}.tabs.qs button{padding:4px 2px;font-size:15px}.lock{border:2px dashed #8b8398;border-radius:10px;padding:14px;margin:8px 0;font-family:"Readex Pro",Tahoma,sans-serif;font-size:16px;direction:rtl;text-align:right;color:#4d4559}
+.pad{display:flex;gap:8px;margin:8px 0;position:sticky;left:0}.pad button{min-width:72px;font-size:22px;font-family:inherit}.vp{text-align:center;margin:6px 0}.vp>div{display:flex;border:2.5px solid var(--ink);border-radius:10px;overflow:hidden}.vp b{flex:1 1 auto;padding:9px 8px;font-size:20px;overflow-wrap:anywhere}.vp small{font-size:15px}.dn{text-align:center;font-size:17px}.fd .z{white-space:nowrap}
+.tabs.qs{padding:0 0 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:520px}.tabs.qs button{padding:4px 2px;font-size:15px}.lock{border:2px dashed #8b8398;border-radius:10px;padding:14px;margin:8px 0;font-family:"Readex Pro",Tahoma,sans-serif;font-size:16px;direction:rtl;text-align:right;color:#4d4559}
 .fin{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:18px 20px;margin-bottom:16px;text-align:center}.fin h2{font-size:40px}.fin .acts{justify-content:center}.star{width:54px;height:54px;margin:0 3px}
 details{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:8px 16px;margin-bottom:26px}summary{cursor:pointer;font-weight:700;min-height:34px}.sol{padding-inline-start:24px;margin:6px 0}.sol li{margin:7px 0}
 @media(max-width:860px){.split{grid-template-columns:minmax(0,1fr);gap:8px}.side{position:static;order:-1}}
-@media(max-width:560px){.ctl{flex-wrap:nowrap;overflow-x:auto}.ctl>*{flex:none}.num{font-size:16px}html{scroll-padding-top:200px}.arena .w{grid-template-columns:84px minmax(0,1fr);gap:4px 10px}.say{font-size:15px;line-height:1.5;padding:5px 10px}.ex{font-size:16px!important}.ex td,.ex th{padding:5px 3px}.paper{padding:10px 8px}.seq .fd input{font-size:17px;width:calc(var(--n)*.66em + 10px)}.seq td:nth-child(2){max-width:104px}.seq .ch button{font-size:15px;padding:3px 6px}.rn{font-size:24px}}
+@media(max-width:560px){.trn td,.trn th{padding:4px 2px!important;font-size:15px}.trn .fd input{font-size:16px;letter-spacing:0;padding:0 1px;width:calc(var(--n)*.53em + 8px)}.trn .fd .z{font-size:13px;padding:0 5px}.trn .ch button{padding:3px 7px}.ctl{flex-wrap:nowrap;overflow-x:auto}.ctl>*{flex:none}.num{font-size:16px}html{scroll-padding-top:200px}.arena .w{grid-template-columns:84px minmax(0,1fr);gap:4px 10px}.say{font-size:15px;line-height:1.5;padding:5px 10px}.ex{font-size:16px!important}.ex td,.ex th{padding:5px 3px}.paper{padding:10px 8px}.seq .fd input{font-size:17px;width:calc(var(--n)*.66em + 10px)}.seq td:nth-child(2){max-width:104px}.seq .ch button{font-size:15px;padding:3px 6px}.rn{font-size:24px}}
 /* البلتز والزعيم */
 .bz{text-align:center;padding-block:22px 50px}.bz .num{font-size:clamp(34px,8vw,62px);background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:20px;padding:20px 8px;margin:14px 0;line-height:1.2}.kb{background:var(--hi);padding:0 4px}.kr{background:var(--lo);padding:0 4px}.ks{background:var(--ca)}.rn i{font-style:normal;margin:0 8px}
 .big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;direction:ltr}.big3 button{min-height:84px;font:700 clamp(17px,4.4vw,27px) "Times New Roman",Tinos,serif;padding:4px}.big3 small{display:block;font:400 14px "Readex Pro",sans-serif}
@@ -76,7 +77,7 @@ details{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radi
 footer{background:var(--ink);color:#fff;padding-block:16px 80px;font-size:15px}
 </style>
 <main id="app"></main>
-<footer><div class="w">مسائل تدريب على Computer Arithmetic. التقدم ينحفظ في هذا المتصفح بس.</div></footer>
+<footer><div class="w">مسائل تدريب على Computer Arithmetic و Paging. التقدم ينحفظ في هذا المتصفح بس.</div></footer>
 <script>
 /* ===== محرك المسائل: كل مسألة فيها خانات f مقسمة على خطوات g ===== */
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -84,7 +85,7 @@ const RI=(r,a,b)=>a+Math.floor(r()*(b-a+1)),pick=(r,a)=>a[Math.floor(r()*a.lengt
 const bin=(x,n)=>BigInt(x).toString(2).padStart(n,'0'),mn=x=>String(x).replace('-','−');
 const L=s=>`<bdi class="m" dir="ltr">${String(s).replace(/\^([−-]?\d+)/g,(_,e)=>`<sup>${mn(e)}</sup>`)}</bdi>`;
 const table=(h,rows,c='')=>`<div class="scroll"><table class="ex ${c}" dir="ltr"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-/* k: b=بتات, n=رقم, p=ثنائي بفاصلة, s=اختيار, c=جمع عمودي */
+/* k: b=بتات, n=رقم, p=ثنائي بفاصلة, s=اختيار, c=جمع عمودي, h=عنوان hex */
 function P(k,q){const p={k,q,body:'',f:[],S:[],H:[],V:[]};p.i=(g,a,k,tag,x={})=>{p.f.push({g,a:String(a),k,tag,...x});return`[[${p.f.length-1}]]`};return p}
 const isB=(v,n)=>typeof v==='string'&&v.length===n&&/^[01]+$/.test(v);
 
@@ -209,6 +210,23 @@ function fpmul(X,Y){
 const rInfo=(t,ex)=>{const R=+ex[0],S=ex.slice(1).includes('1')?1:0,l=+t[t.length-1],up=R&&(S||l);return{R,S,l,a:!R&&!S?0:up?2:1,t,ex}};
 const rExtra=r=>{const n=RI(r,1,4),z=pick(r,['tie','tie','any','any','any']);let x='';if(z==='tie')x='1'+'0'.repeat(n-1);else for(let i=0;i<n;i++)x+=RI(r,0,1);return x};
 const rNum=(t,ex,s='')=>`<div class="num rn" dir="ltr">${s}1.···<b class="kb">${t}</b><i>|</i><b class="kr">${ex[0]}</b><b class="ks">${ex.slice(1)}</b></div>`;
+/* ---------- Paging ----------
+   tab: {VPN: PPN أو null لو DISK}، addrs: العناوين المطلوب ترجمتها */
+const K=1024,lg=Math.log2,hx=(v,b)=>'0x'+v.toString(16).toUpperCase().padStart(Math.ceil(b/4),'0'),hN=v=>nz(v).toUpperCase().replace(/^0X/,'').replace(/^0+(?=.)/,'');
+const sz=b=>b>=K**3?b/K**3+' GB':b>=K*K?b/K/K+' MB':b>=K?b/K+' KB':b+' bytes';
+function paging(va,ram,pg,pte,tab,addrs){
+ const o=lg(pg),pa=lg(ram),vb=va-o,pb=pa-o,n=2**vb,c=x=>x.toLocaleString('en-US');
+ const p=P('page',`A machine has ${va}-bit virtual addresses, ${sz(ram)} of RAM, ${sz(pg)} pages, and a ${pte}-byte page table entry (PTE). Part of the page table is shown. Find the sizes, then translate each virtual address.`);
+ p.body=table(['Virtual page number','Physical page number'],Object.keys(tab).map(k=>[hx(+k,vb),tab[k]===null?'DISK':hx(tab[k],pb)]),'mid')
+ +`<h3>1. Number of bits</h3>`+table(['Required','Bits'],[['Page offset',p.i(0,o,'n','bits',{w:{[pg]:'هذا حجم الصفحة نفسه. المطلوب كم بت، يعني 2 أس كم.'}})],['Virtual page number (VPN)',p.i(0,vb,'n','bits',{w:{[va]:'هذا العنوان كامل. انقص منه الـ offset.'}})],['Physical address',p.i(1,pa,'n','bits',{w:{[va]:'هذا الـ virtual. الـ physical يجي من حجم الـ RAM.'}})],['Physical page number (PPN)',p.i(1,pb,'n','bits',{w:{[vb]:'هذا الـ VPN. هنا ننقص الـ offset من بتات الـ physical.'}})]],'req')
+ +`<h3>2. Page table</h3>`+table(['Number of entries','Table size (bytes)'],[[p.i(2,n,'n','tsize',{wd:9,w:{[vb]:'هذا عدد البتات. عدد الصفوف 2 أس هالرقم.',[2**pb]:'الجدول فيه صف لكل virtual page، مو physical.'}}),p.i(2,n*pte,'n','tsize',{wd:9,w:{[n]:'كل صف حجمه PTE. اضرب فيه.'}})]],'req')
+ +`<h3>3. Translate</h3>`+addrs.map((a,i)=>{const v=Math.floor(a/pg),f=a%pg,P=tab[v],g=3+i,D=P===null;return`<p class="num"><b>Virtual address ${hx(a,va)}</b></p>`+table(['VPN','Offset','Page fault?','Physical address'],[[p.i(g,hx(v,vb),'h','split',{wd:hx(0,vb).length+1,w:{[hN(hx(f,o))]:`هذا الـ offset. الـ VPN هو الجزء اللي على اليسار.`}}),p.i(g,hx(f,o),'h','split',{wd:hx(0,o).length+1,w:{[hN(hx(v,vb))]:'هذا الـ VPN. الـ offset هو الجزء اللي على اليمين.'}}),p.i(g,D?'Yes':'No','s','fault',{o:['Yes','No'],w:{No:'شوف صف هذي الصفحة: مكتوب DISK، يعني مو في الـ RAM.',Yes:'الصفحة لها رقم في الجدول، يعني موجودة في الـ RAM.'}}),p.i(g,D?'page fault':hx(P*pg+f,pa),'h','trans',{pf:1,wd:Math.max(hx(0,pa).length,10),w:D?{[hN(hx(a,va))]:'الصفحة على DISK، فما لها physical address الحين.'}:{[hN(hx(a,va))]:'هذا الـ virtual نفسه. بدّل الـ VPN بالـ PPN من الجدول.',[hN(hx(P,pb))]:'هذا الـ PPN بس. حط الـ offset بعده.'}})]],'req trn')}).join('');
+ p.H=['الـ offset من حجم الصفحة: 2 أس كم يعطيك الحجم؟ والـ VPN = بتات الـ virtual − الـ offset.','بتات الـ physical من حجم الـ RAM. والـ PPN = بتات الـ physical − الـ offset.','عدد الصفوف = 2 أس بتات الـ VPN. والحجم = عدد الصفوف × PTE. تقدر تكتب 2^20.',...addrs.map(()=>`كل 4 بتات خانة hex، فالـ offset آخر ${o/4} خانات والباقي VPN. دوّر الـ VPN في الجدول: رقم تحطه مكانه وتنسخ الـ offset، و DISK يعني page fault.`)];
+ p.S=[`${L(`${sz(pg)} = 2^${o}`)}، و ${L(`VPN = ${va} − ${o} = ${vb}`)}`,`${L(`${sz(ram)} = 2^${pa}`)}، و ${L(`PPN = ${pa} − ${o} = ${pb}`)}`,`${L(`2^${vb} = ${c(n)} entries`)}، والحجم ${L(`${c(n)} × ${pte} = ${sz(n*pte)}`)}`,...addrs.map(a=>{const v=Math.floor(a/pg),P=tab[v];return P===null?`${L(hx(a,va))}: صفحة ${L(hx(v,vb))} على DISK، يعني <b>page fault</b>.`:`${L(hx(a,va))}: ${L(`${hx(v,vb)} → ${hx(P,pb)}`)} والـ offset ${L(a%pg?hx(a%pg,o):hx(0,o))} مثل ما هو، الناتج ${L(hx(P*pg+a%pg,pa))}`})];
+ const b2=(l,x,y,d)=>`<div class="vp"><small>${l}</small><div><b class="K">${x}</b><b class="R">${y}</b></div>${d?`<small>${d}</small>`:''}</div>`,dg=(v,b)=>hx(v,b).slice(2);
+ p.view=s=>{if(s<4)return b2('Virtual address',s>0?`VPN ${vb}`:'VPN ?',s>0?`offset ${o}`:'offset ?')+'<div class="dn">↓ page table</div>'+b2('Physical address',s>1?`PPN ${pb}`:'PPN ?',s>0?`offset ${o}`:'offset ?');const a=addrs[s-4],v=Math.floor(a/pg),f=dg(a%pg,o),P=tab[v];return b2('Virtual address',dg(v,vb),f)+'<div class="dn">↓ page table</div>'+(P===null?'<div class="vp"><div><b class="S">DISK: page fault</b></div></div>':b2('Physical address',dg(P,pb),f))};
+ return p}
+
 /* ---------- التوليد ---------- */
 const rf=(r,e)=>{let t='',z='';for(let i=0;i<4;i++)t+=RI(r,0,1);for(let i=0;i<5;i++)z+=RI(r,0,1);return{s:0,e,f:BigInt('0b'+t+'0'.repeat(14)+z)}};
 const ones=x=>x.toString(2).replace(/0/g,'').length;
@@ -225,26 +243,32 @@ fpadd:{t:'Floating-point addition',a:'الجمع، ثم Rounding، ثم التح
 fpmul:{t:'Floating-point multiplication',a:'الضرب، ثم Rounding، ثم التحويل لـ IEEE',m:'خفّوش',min:14,lv:[0,0,2,1],g:(r,l)=>{if(l===2)return mulD(d8(r,1,12)*pick(r,[1,-1]),pick(r,[1.25,1.5,2.5,3,5,6]));const X=rf(r,RI(r,-5,5)),a=RI(r,1,3),b=l?a+RI(r,1,2):0;X.s=RI(r,0,1);return fpmul(X,{s:RI(r,0,1),e:RI(r,-3,4),f:1n<<BigInt(23-a)|(b?1n<<BigInt(23-b):0n)})},
  q:[()=>fpmul(mkf(0,'100 0000 0000 0000 0000 0011',3),mkf(1,'010 0000 0000 0000 0000 0000',-1)),()=>fpmul(mkf(0,'011 0000 0010 0100 0000 0011',-5),mkf(1,'000 0000 0000 0010 0000 0000',3)),()=>mulD(5.75,2.5),()=>fpmul(mkf(1,'101 1000 0000 0000 0001 0110',2),mkf(1,'011 0000 0000 0000 0000 0000',-3))]}
 };
+T.page={t:'Paging',a:'ترجمة العناوين، وعدد البتات، وحجم الـ page table',m:'ورّاق',min:10,lv:[0,0,1,2],g:(r,l)=>{const va=l?32:pick(r,[16,20,24]),pg=l===2?64*K:4*K,ram=l?pick(r,[64,128,256,512])*K*K:pick(r,[64,128,256,512])*K,np=Math.min(ram/pg,256),tab={},dk=RI(r,0,3),use=new Set();
+ for(let i=0;i<4;i++){let x;do x=RI(r,1,np-1);while(use.has(x));use.add(x);tab[i]=i===dk?null:x}const v=[0,1,2,3].filter(x=>x!==dk);v.splice(RI(r,0,2),1);v.splice(RI(r,0,2),0,dk);return paging(va,ram,pg,pick(r,l?[4,8]:[2,4]),tab,v.map(x=>x*pg+RI(r,1,pg-1)))},
+ q:[()=>paging(20,64*K,4*K,2,{0:3,1:7,2:null},[0x01234,0x02010,0x00ABC]),()=>paging(20,128*K,4*K,2,{0:0x12,1:null,2:8,3:0x1F},[0x02C4F,0x01500,0x03FF0]),()=>paging(32,256*K*K,4*K,4,{0:null,1:3,2:4,3:6},[0x3204,0x783,0x1A5C]),()=>paging(32,256*K*K,64*K,4,{0:null,1:3,2:4,3:6},[0x31234,0x5000,0x2ABCD])]};
 /* c: {t, n, seed}. seed = 0 يعني الأسئلة الثابتة. في الاختبار lv محدد */
 const make=c=>!c.seed?T[c.t].q[c.n]():T[c.t].g(rng(c.seed+(c.n|0)*7919),c.lv??T[c.t].lv[c.n]);
 
 /* ---------- مقارنة الأجوبة ---------- */
-const nz=v=>String(v??'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[−–]/g,'-').replace(/[٫,]/g,'.').replace(/\s/g,'');
+/* يقبل 2^20 و 4MB و 1,048,576 */
+const toN=v=>{v=v.toUpperCase();let m=v.match(/^2\^(\d+)$/);if(m)return 2**m[1];m=v.match(/^(\d+(?:\.\d+)?)([KMG])B?$/);return m?m[1]*1024**('KMG'.indexOf(m[2])+1):Number(v)};
+const nz=v=>String(v??'').replace(/^\s*[1-9]\d{0,2}(,\d{3})+\s*$/,m=>m.replace(/,/g,'')).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[−–]/g,'-').replace(/[٫,]/g,'.').replace(/\s/g,'');
 const pt=v=>{let[a,b='']=v.split('.');return a.replace(/^0+/,'')+'.'+b.replace(/0+$/,'')};
 const cp=f=>f.a.slice(0,2)+'.'+f.a.slice(2);
 function eq(f,v,a=f.a){v=f.k==='s'?v:nz(v);if(v===''||v==null)return false;
- if(f.k==='n')return isFinite(v)&&Math.abs(Number(v)-Number(a))<1e-9;
+ if(f.k==='n')return v!=='-'&&Math.abs(toN(v)-Number(a))<1e-9;
+ if(f.k==='h')return hN(v)===hN(a);
  if(f.k==='p')return/^[01]*\.?[01]*$/.test(v)&&/[01]/.test(v)&&pt(v)===pt(a);
  if(f.k==='c')return v.includes('.')||v.length!==f.a.length?/^[01]*\.?[01]*$/.test(v)&&pt(v)===pt(cp(f)):v.replace(/^_+/,m=>'0'.repeat(m.length))===a;
  return v===a}
 {
 const $=s=>document.querySelector(s),app=$('#app'),KEY='arith_v2';
 /* ===== الوحوش ===== */
-const W={umul:['#ff6a4d','#17121f','#ffd23f'],smul:['#2f6bff','#fff','#ff8a5c'],div:['#ffc61a','#17121f','#3a6bff'],sdiv:['#19b5b0','#17121f','#ffe14d'],enc:['#ff85c0','#17121f','#2ec4b6'],dec:['#8fd14f','#17121f','#ff5fa2'],rnd:['#ff9a1f','#17121f','#5ad1ff'],fpadd:['#5cc8ff','#17121f','#ff5a4d'],fpmul:['#4a1d7a','#fff','#ff4f6d'],boss:['#e3211c','#fff','#26202f']};
-const BD={umul:['M32 34L88 86M88 34L32 86',36],smul:['M26 62H94',46],div:['M24 60H96',30],sdiv:['M60 28V76M34 50H86M34 90H86',26],enc:['M44 42H76V74H44Z',34],dec:['M60 36L86 80H34Z',32],rnd:['M60 62h.01',82],fpadd:['M60 26V92M28 58H92',36],fpmul:['M36 36L84 84M84 36L36 84',32],boss:['M40 48H80V80H40Z',46]};
+const W={umul:['#ff6a4d','#17121f','#ffd23f'],smul:['#2f6bff','#fff','#ff8a5c'],div:['#ffc61a','#17121f','#3a6bff'],sdiv:['#19b5b0','#17121f','#ffe14d'],enc:['#ff85c0','#17121f','#2ec4b6'],dec:['#8fd14f','#17121f','#ff5fa2'],rnd:['#ff9a1f','#17121f','#5ad1ff'],fpadd:['#5cc8ff','#17121f','#ff5a4d'],fpmul:['#4a1d7a','#fff','#ff4f6d'],page:['#8fd14f','#17121f','#fff1d6'],boss:['#e3211c','#fff','#26202f']};
+const BD={umul:['M32 34L88 86M88 34L32 86',36],smul:['M26 62H94',46],div:['M24 60H96',30],sdiv:['M60 28V76M34 50H86M34 90H86',26],enc:['M44 42H76V74H44Z',34],dec:['M60 36L86 80H34Z',32],rnd:['M60 62h.01',82],fpadd:['M60 26V92M28 58H92',36],fpmul:['M36 36L84 84M84 36L36 84',32],page:['M42 34H78V82H42Z',28],boss:['M40 48H80V80H40Z',46]};
 function mon(k,mood='',size=''){const[c]=[W[k][2]],[d,w]=BD[k],y={div:60,sdiv:48,smul:58,fpadd:54,dec:64}[k]||58,s=(x,a)=>`<path d="${x}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${a}/>`,I='#17121f';
  const wing=k==='fpadd'||k==='fpmul'?`<path d="M30 52Q4 20 2 60Q12 54 16 66Q24 58 32 68ZM90 52Q116 20 118 60Q108 54 104 66Q96 58 88 68Z" fill="#fff" stroke="${I}" stroke-width="4" stroke-linejoin="round"/>`:'';
- const ex=k==='div'?`<circle cx="60" cy="22" r="12" fill="${c}" stroke="${I}" stroke-width="5"/><circle cx="60" cy="100" r="12" fill="${c}" stroke="${I}" stroke-width="5"/>`:k==='smul'?`<path d="M26 42L18 20L42 36M94 42L102 20L78 36" fill="#fff" stroke="${I}" stroke-width="5" stroke-linejoin="round"/>`:k==='enc'?`<path d="M60 24V8M60 8h.01" stroke="${I}" stroke-width="5"/><circle cx="60" cy="8" r="6" fill="#ffc61a" stroke="${I}" stroke-width="4"/>`:k==='boss'?`<path d="M34 28L28 4L46 16L60 0L74 16L92 4L86 28Z" fill="#ffc61a" stroke="${I}" stroke-width="5" stroke-linejoin="round"/>`:k==='rnd'?`<path d="M44 24Q52 6 60 22Q70 4 76 24" fill="${c}" stroke="${I}" stroke-width="5" stroke-linejoin="round"/>`:'';
+ const ex=k==='div'?`<circle cx="60" cy="22" r="12" fill="${c}" stroke="${I}" stroke-width="5"/><circle cx="60" cy="100" r="12" fill="${c}" stroke="${I}" stroke-width="5"/>`:k==='smul'?`<path d="M26 42L18 20L42 36M94 42L102 20L78 36" fill="#fff" stroke="${I}" stroke-width="5" stroke-linejoin="round"/>`:k==='enc'?`<path d="M60 24V8M60 8h.01" stroke="${I}" stroke-width="5"/><circle cx="60" cy="8" r="6" fill="#ffc61a" stroke="${I}" stroke-width="4"/>`:k==='page'?`<path d="M74 15V34H96" fill="#ffd23f" stroke="${I}" stroke-width="5" stroke-linejoin="round"/>`:k==='boss'?`<path d="M34 28L28 4L46 16L60 0L74 16L92 4L86 28Z" fill="#ffc61a" stroke="${I}" stroke-width="5" stroke-linejoin="round"/>`:k==='rnd'?`<path d="M44 24Q52 6 60 22Q70 4 76 24" fill="${c}" stroke="${I}" stroke-width="5" stroke-linejoin="round"/>`:'';
  const eye=(x)=>mood==='dead'?`<path d="M${x-9} ${y+1}q9 -14 18 0" fill="none" stroke="${I}" stroke-width="5" stroke-linecap="round"/>`:`<circle cx="${x}" cy="${y-3}" r="11" fill="#fff" stroke="${I}" stroke-width="4"/><circle cx="${x+(x<60?2:-2)}" cy="${y-1}" r="4.5" fill="${I}"/>`;
  const brow=mood==='dead'?'':`<path d="M${34} ${y-20}L54 ${y-12}M86 ${y-20}L66 ${y-12}" stroke="${I}" stroke-width="5" stroke-linecap="round"/>`;
  const mouth=mood==='dead'?`<path d="M46 ${y+12}Q60 ${y+30} 74 ${y+12}Z" fill="#5a0f1c" stroke="${I}" stroke-width="4" stroke-linecap="round"/>`:`<path d="M46 ${y+12}H74Q72 ${y+24} 60 ${y+24}Q48 ${y+24} 46 ${y+12}Z" fill="#5a0f1c" stroke="${I}" stroke-width="3.5" stroke-linejoin="round"/><path d="M50 ${y+12}l4 6l4-6zM62 ${y+12}l4 6l4-6z" fill="#fff"/>`;
@@ -271,7 +295,7 @@ $('#snd').onclick=()=>{D.mute=D.mute?0:1;save();hud();SF.step()};
 const confetti=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const d=document.createElement('div');d.className='cf';d.innerHTML=Array.from({length:70},()=>`<i style="left:${Math.random()*100}%;background:${['#ffc61a','#e3211c','#2f6bff','#19b5b0','#ff85c0','#fff'][Math.random()*6|0]};--x:${(Math.random()*200-100)|0}px;animation-delay:${Math.random()*.5}s"></i>`).join('');document.body.append(d);setTimeout(()=>d.remove(),2700)};
 const addXP=n=>{const a=rank().i;D.xp+=n;const b=rank();hud();return b.i>a?`ترقيت إلى ${b.n}! `:''};
 const seed=()=>Math.random()*2**31|0;
-const TG={init:'التجهيز',act:'القرار (تجمع أو لا)',carry:'الـ Carry',sign:'الإشارة',sum:'الجمع',shift:'الـ Shift',diff:'الـ Difference',final:'الجواب النهائي',align:'الـ Align',norm:'الـ Normalize',rs:'R و S',round:'قرار التقريب',ieee:'كتابة IEEE',conv:'التحويل',exp:'الـ Exponent',mode:'الـ modes'};
+const TG={init:'التجهيز',act:'القرار (تجمع أو لا)',carry:'الـ Carry',sign:'الإشارة',sum:'الجمع',shift:'الـ Shift',diff:'الـ Difference',final:'الجواب النهائي',align:'الـ Align',norm:'الـ Normalize',rs:'R و S',round:'قرار التقريب',ieee:'كتابة IEEE',conv:'التحويل',exp:'الـ Exponent',mode:'الـ modes',bits:'عدد البتات',tsize:'حجم الـ page table',split:'تقسيم العنوان',fault:'الـ page fault',trans:'الـ physical address'};
 const cheer=['ممتاز!','صح عليك!','شغل مرتب!','دقة مهندسين!','كمّل كذا!','خطوة صحيحة!'];
 
 /* ===== رسم الخانات ===== */
@@ -281,8 +305,8 @@ function field(c,i){const f=c.p.f[i],v=c.ans[i]??'',st=c.st[i]||0,ex=c.mode==='e
  if(f.k==='s')return`<span class="fd" data-i="${i}"><span class="ch">${f.o.map((o,j)=>`<button id="${id}-${j}" data-o="${j}" class="${v===o?(cl==='now'?'':cl)||(ex?'sel':''):''}" ${lock?'disabled':''}>${o}</button>`).join('')}</span>${rv&&!st?`<small class="tr">${f.a}</small>`:tr}</span>`;
  if(f.k==='c'&&c.mode==='play'){if(f.g>c.g)return`<div class="lock">يفتح بعد الخطوة اللي قبلها.</div>`;
   const a=[...(v||'_'.repeat(f.a.length))],dn=st>=2;return`<div class="scroll" id="cs"><div class="gr cell" data-i="${i}" id="${id}" ${dn?'':'tabindex="0" role="textbox" aria-label="Sum, type bits from right to left"'}>${f.rows.map(r=>`<div><span class="lb">${r.l}</span>${cells(r.b,x=>`<span class="x">${x}</span>`)}</div>`).join('')}<div class="an ${st===2?'okk':st===3?'rvv':''}"><span class="lb">Sum</span>${cells(a.join(''),(x,j)=>`<button tabindex="-1" class="x ${!dn&&j===c.at?'at':''} ${j===c.wr?'wr':''}" data-c="${j}" ${dn?'disabled':''}>${x==='_'?'':x}</button>`)}</div></div>${dn?'':'<div class="pad"><button data-p="0">0</button><button data-p="1">1</button><button data-p="b">Undo</button></div>'}</div>`}
- const n=f.k==='b'?f.a.length:f.k==='n'?6:f.k==='p'?10:30,lg=n>20;
- return`<span class="fd ${lg?'lg':''}" data-i="${i}"><input id="${id}" class="${cl}" style="--n:${n}" value="${String(v).replace(/"/g,'')}" ${f.k==='b'?`maxlength="${n}"`:''} inputmode="${f.k==='b'?'numeric':f.k==='n'?'text':'decimal'}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${TG[f.tag]}" ${lock?'disabled':''}>${tr}${lg&&f.k==='b'&&!lock?`<small class="ct">${String(v).length} / ${n}</small>`:''}${n===23&&!lock?`<button class="z" data-z="1">كمّل الباقي أصفار</button>`:''}</span>`}
+ const n=f.k==='b'?f.a.length:f.k==='h'?f.wd:f.k==='n'?f.wd||6:f.k==='p'?10:30,lg=n>20;
+ return`<span class="fd ${lg?'lg':''}" data-i="${i}"><input id="${id}" class="${cl}" style="--n:${n}" value="${String(v).replace(/"/g,'')}" ${f.k==='b'?`maxlength="${n}"`:''} inputmode="${f.k==='b'?'numeric':f.k==='n'||f.k==='h'?'text':'decimal'}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${TG[f.tag]}" ${lock?'disabled':''}>${tr}${lg&&f.k==='b'&&!lock?`<small class="ct">${String(v).length} / ${n}</small>`:''}${n===23&&!lock?`<button class="z" data-z="1">كمّل الباقي أصفار</button>`:''}${f.pf&&!lock?'<button class="z" data-pf="1">page fault</button>':''}</span>`}
 const body=c=>c.p.body.replace('{{n}}',c.mode==='play'&&c.g>c.p.gn||c.mode==='rev'&&c.p.norm?c.p.norm(c.mode==='rev'?99:c.g):'').replace(/\[\[(\d+)\]\]/g,(_,i)=>field(c,+i));
 
 /* ===== المعركة ===== */
@@ -306,8 +330,8 @@ function fx(cl,txt){const m=$('#mon');m.classList.remove('hit','atk');void m.off
 function focus(){const i=C.p.f.findIndex((f,i)=>f.g===C.g&&(C.st[i]||0)<2&&f.k!=='c');const c=C.p.f.findIndex((f,i)=>f.g===C.g&&f.k==='c'&&(C.st[i]||0)<2);const e=c>=0?$('#f'+c):i>=0?($('#f'+i)||$('#f'+i+'-0')):null;if(e){e.focus({preventScroll:true});e.scrollIntoView({block:'nearest',inline:'nearest'});e.select?.()}}
 const topic=()=>D.top[C.cfg.t]||(D.top[C.cfg.t]={win:0,star:0,ok:0,tot:0,tag:{}});
 function judge(i,v){if(C.g>=C.p.S.length)return;const f=C.p.f[i];C.ans[i]=v;if((C.st[i]||0)>=2)return;
- if(eq(f,v)){C.st[i]=2;if(f.k!=='s'&&f.k!=='c')C.ans[i]=nz(v);C.wr=null;if(!C.bad[i])C.combo++;const d=10*Math.min(1+(C.combo>>2),5);C.pts=(C.pts||0)+(C.free?0:d/10);SF.hit(C.combo);after(i,C.combo>1&&C.combo%4===0?`كومبو ×${C.combo}`:'-'+d)}
- else{C.st[i]=1;C.bad[i]=(C.bad[i]||0)+1;C.combo=0;const t=topic();if(C.bad[i]===1)t.tag[f.tag]=(t.tag[f.tag]||0)+1;if(!C.free&&(f.k!=='c'||C.bad[i]===1))C.hp--;let m=f.w?.[f.k==='s'?v:nz(v)];
+ if(eq(f,v)){C.st[i]=2;if(f.k!=='s'&&f.k!=='c')C.ans[i]=f.pf?f.a:nz(v);C.wr=null;if(!C.bad[i])C.combo++;const d=10*Math.min(1+(C.combo>>2),5);C.pts=(C.pts||0)+(C.free?0:d/10);SF.hit(C.combo);after(i,C.combo>1&&C.combo%4===0?`كومبو ×${C.combo}`:'-'+d)}
+ else{C.st[i]=1;C.bad[i]=(C.bad[i]||0)+1;C.combo=0;const t=topic();if(C.bad[i]===1)t.tag[f.tag]=(t.tag[f.tag]||0)+1;if(!C.free&&(f.k!=='c'||C.bad[i]===1))C.hp--;let m=f.w?.[f.k==='s'?v:f.k==='h'?hN(v):f.k==='n'?toN(nz(v)):nz(v)];
   if(f.k==='c'){const a=[...v].map(x=>x==='_'?'0':x);C.wr=f.a.length-1;while(C.wr>0&&a[C.wr]===f.a[C.wr])C.wr--;C.at=C.wr;m='أول غلطة من اليمين معلمة بالأحمر. راجع الـ carry اللي وصل لهالعمود.'}
   SF.bad();draw();fx('atk','حاول مرة ثانية');if(C.hp<=0&&!C.free){lose();return}say(`<div>${m||'مو هذي، جرّب مرة ثانية. '+C.p.H[f.g]}</div>`,'bad');keep();const e=$('#f'+i);if(e){e.focus({preventScroll:true});e.select?.()}}}
 function after(i,pop){const g=C.g,f=C.p.f,done=f.every((x,j)=>x.g!==g||(C.st[j]||0)>=2);
@@ -336,6 +360,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('button,a,[data-c]');i
  if(d.c!=null){C.at=+d.c;draw();b.closest&&$('.cell')?.focus({preventScroll:true});return}
  if(d.p){put(C.p.f.findIndex((f,i)=>f.k==='c'&&(C.st[i]||0)<2),d.p);return}
  if(d.z){const i=idx(b),inp=$('#f'+i);inp.value=(inp.value+'0'.repeat(23)).slice(0,23);inp.dispatchEvent(new Event('input',{bubbles:true}));return}
+ if(d.pf){const i=idx(b);if(C.mode==='exam'){C.ans[i]='page fault';$('#f'+i).value='page fault';eSave()}else judge(i,'page fault');return}
  if(d.n!=null&&!d.x){start(C.cfg.t,+d.n);scrollTo({top:0,behavior:'smooth'});return}
  if(d.a==='hint'){if(C.g<C.p.H.length)say(`<div>${C.p.H[C.g]}</div>`)}
  if(d.a==='show'&&!C.over)reveal();if(d.a==='fresh')fresh(C.cfg.t);if(d.a==='home')location.hash='home';
@@ -350,7 +375,7 @@ function home(){world('div');const rs=D.last&&T[D.last]?`<a class="btn" style="t
  <div class="wl"><div class="w"><h2>اختر التحدي</h2><div class="map">${Object.entries(T).map(([k,t])=>{const d=D.top[k],S=D.set[k],n=S?S.s.filter(x=>x!=null).length:0;return`<a href="#${k}" style="--w:${W[k][0]};--on:${W[k][1]}">${mon(k)}<div><b>${t.m}</b><span class="en">${t.t}</span><span>${t.a}</span><span>${n} من 4 أسئلة${d?.best?`، أفضل جولة ${d.best} من 12 نجمة`:''}</span></div></a>`}).join('')}</div>
  <div class="two"><a href="#blitz" style="background:#ffc61a"><b>راوند 60 ثانية</b>Truncate ولا Increment؟ بسرعة. ${D.best?`رقمك القياسي ${D.best}.`:'سجل رقمك القياسي.'}</a><a href="#exam" class="boss"><b>الزعيم الأخير</b>اختبار 30 درجة بمؤقت وبدون تلميحات، والتصحيح على الخطوات. ${D.bestEx!=null?`أفضل درجة ${D.bestEx} من 30.`:''}</a></div>
  ${wk.length?`<p class="weak">يحتاج منك مراجعة: ${wk.map(x=>`<b>${TG[x[0]]}</b> (${x[1]})`).join('، ')}.</p>`:''}</div></div>`;
- $('#st').onclick=()=>{const k=['umul','smul','div','sdiv','fpadd','fpmul'];k.sort((a,b)=>(D.top[a]?.round||0)-(D.top[b]?.round||0));location.hash=k[0]}}
+ $('#st').onclick=()=>{const k=['umul','smul','div','sdiv','fpadd','fpmul','page'];k.sort((a,b)=>(D.top[a]?.round||0)-(D.top[b]?.round||0));location.hash=k[0]}}
 
 /* ===== 60 ثانية ===== */
 let Z=null;
@@ -362,7 +387,7 @@ function bEnd(){clearInterval(tick);const z=Z;Z=null;const rec=z.n>D.best;if(rec
 addEventListener('keydown',e=>{if(Z&&/^[123]$/.test(e.key))bAns(+e.key-1)});
 
 /* ===== الزعيم الأخير ===== */
-const EQ={umul:['umul',0],smul:['smul',0],div:['div',0],fpadd:['fpadd',0],fpmul:['fpmul',0],fpdec:['',2],sdiv:['sdiv',0]},EK=Object.keys(EQ),DEF=EK.slice(0,6),qn=k=>k==='fpdec'?'Floating point from decimals':T[k].t,qm=k=>T[k]?.min||12;
+const EQ={umul:['umul',0],smul:['smul',0],div:['div',0],fpadd:['fpadd',0],fpmul:['fpmul',0],fpdec:['',2],sdiv:['sdiv',0],page:['page',0]},EK=Object.keys(EQ),DEF=EK.slice(0,6),qn=k=>k==='fpdec'?'Floating point from decimals':T[k].t,qm=k=>T[k]?.min||12;
 const mk=x=>({cfg:x.cfg,p:make(x.cfg),ans:x.ans,st:x.st||[],mode:D.exam.done?'rev':'exam'});
 const eSave=()=>{if(D.exam&&!D.exam.done){D.exam.q[D.exam.i].ans=C.ans;save();const b=document.querySelectorAll('.tabs button')[D.exam.i];if(b)b.classList.toggle('full',C.p.f.every((f,i)=>C.ans[i]))}};
 function next(i){const a=[...document.querySelectorAll('.paper .fd')],e=a[a.findIndex(x=>+x.dataset.i===i)+1];e?.querySelector('input,button')?.focus()}

@@ -1,6 +1,6 @@
 # وحوش الـ Arithmetic
 
-تدريب تفاعلي على Computer Arithmetic بشكل لعبة: كل خانة صحيحة تقربك من الفوز.
+تدريب تفاعلي على Computer Arithmetic و Paging بشكل لعبة: كل خانة صحيحة تقربك من الفوز.
 
 | التحدي | الأسئلة |
 |---|---|
@@ -10,6 +10,7 @@
 | Signed division | 4 |
 | Floating-point addition (Normalize, Round, IEEE 754) | 4 |
 | Floating-point multiplication (Normalize, Round, IEEE 754) | 4 |
+| Paging (address bits, page table size, translation, page fault) | 4 |
 
 بعد كل جولة يولّد الموقع 4 أسئلة جديدة. وفيه راوند سريع 60 ثانية على الـ Rounding، واختبار كامل بمؤقت وتصحيح على الخطوات.
 
